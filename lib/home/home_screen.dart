@@ -1,3 +1,4 @@
+import 'package:evently_mon_c16/home/tabs/profile/profile_tab.dart';
 import 'package:flutter/material.dart';
 
 class HomeScreen extends StatelessWidget {
@@ -5,6 +6,8 @@ class HomeScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const Placeholder();
+    return Scaffold(
+      body: ProfileTab(),
+    );
   }
 }
