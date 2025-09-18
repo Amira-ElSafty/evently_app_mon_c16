@@ -127,7 +127,7 @@ class _ProfileTabState extends State<ProfileTab> {
                 ),
               ),
             ),
-            Spacer(),
+            const Spacer(),
             ElevatedButton(
                 style: ElevatedButton.styleFrom(
                     backgroundColor: AppColors.redColor,
@@ -140,7 +140,7 @@ class _ProfileTabState extends State<ProfileTab> {
                 },
                 child: Row(
                   children: [
-                    Icon(
+                    const Icon(
                       Icons.logout,
                       color: AppColors.whiteColor,
                     ),
@@ -152,7 +152,10 @@ class _ProfileTabState extends State<ProfileTab> {
                       style: AppStyles.regular20White,
                     ),
                   ],
-                ))
+                )),
+            SizedBox(
+              height: height * 0.02,
+            )
           ],
         ),
       ),

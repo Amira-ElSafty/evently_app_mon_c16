@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+
 import 'app_colors.dart';
 
 class AppStyles {
@@ -17,6 +18,8 @@ class AppStyles {
       fontSize: 14, fontWeight: FontWeight.bold, color: AppColors.whiteColor);
   static TextStyle bold14Primary = GoogleFonts.inter(
       fontSize: 14, fontWeight: FontWeight.bold, color: AppColors.primaryLight);
+  static TextStyle bold14PrimaryDark = GoogleFonts.inter(
+      fontSize: 14, fontWeight: FontWeight.bold, color: AppColors.primaryDark);
   static TextStyle bold16Primary = GoogleFonts.inter(
       fontSize: 16, fontWeight: FontWeight.bold, color: AppColors.primaryLight);
   static TextStyle bold16White = GoogleFonts.inter(
