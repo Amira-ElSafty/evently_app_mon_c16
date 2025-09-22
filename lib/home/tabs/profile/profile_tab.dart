@@ -1,5 +1,6 @@
 import 'package:evently_mon_c16/home/tabs/profile/language/language_bottom_sheet.dart';
 import 'package:evently_mon_c16/home/tabs/profile/theme/theme_bottom_sheet.dart';
+import 'package:evently_mon_c16/home/widgets/custom_elevated_button.dart';
 import 'package:evently_mon_c16/providers/app_language_provider.dart';
 import 'package:evently_mon_c16/providers/app_theme_provider.dart';
 import 'package:evently_mon_c16/utils/app_assets.dart';
@@ -128,31 +129,22 @@ class _ProfileTabState extends State<ProfileTab> {
               ),
             ),
             const Spacer(),
-            ElevatedButton(
-                style: ElevatedButton.styleFrom(
-                    backgroundColor: AppColors.redColor,
-                    shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(16)),
-                    padding: EdgeInsets.symmetric(
-                        horizontal: width * 0.04, vertical: height * 0.02)),
-                onPressed: () {
-                  //todo: logout
-                },
-                child: Row(
-                  children: [
-                    const Icon(
-                      Icons.logout,
-                      color: AppColors.whiteColor,
-                    ),
-                    SizedBox(
-                      width: width * 0.02,
-                    ),
-                    Text(
-                      AppLocalizations.of(context)!.logout,
-                      style: AppStyles.regular20White,
-                    ),
-                  ],
-                )),
+            CustomElevatedButton(
+              onPressed: () {
+                //todo: logout
+              },
+              text: AppLocalizations.of(context)!.logout,
+              textStyle: AppStyles.regular20White,
+              backgroundColor: AppColors.redColor,
+              hasIcon: true,
+              iconWidget: Padding(
+                padding: EdgeInsetsDirectional.only(start: width * 0.04),
+                child: const Icon(
+                  Icons.logout,
+                  color: AppColors.whiteColor,
+                ),
+              ),
+            ),
             SizedBox(
               height: height * 0.02,
             )
