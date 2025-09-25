@@ -164,13 +164,22 @@ class _LoginScreenState extends State<LoginScreen> {
                           onPressed: () {
                             //todo: login with google
                           },
-                          text: AppLocalizations.of(context)!.login_with_google,
                           backgroundColor: AppColors.transparentColor,
                           borderColor: AppColors.primaryLight,
-                          textStyle: AppStyles.medium20Primary,
                           hasIcon: true,
-                          iconWidget: Image.asset(AppAssets.iconGoogle),
-                          mainAxisAlignment: MainAxisAlignment.center,
+                          childIconWidget: Row(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              Image.asset(AppAssets.iconGoogle),
+                              SizedBox(
+                                width: width * 0.02,
+                              ),
+                              Text(
+                                AppLocalizations.of(context)!.login_with_google,
+                                style: AppStyles.medium20Primary,
+                              )
+                            ],
+                          ),
                         ),
                       ],
                     ))

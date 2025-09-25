@@ -133,16 +133,25 @@ class _ProfileTabState extends State<ProfileTab> {
               onPressed: () {
                 //todo: logout
               },
-              text: AppLocalizations.of(context)!.logout,
-              textStyle: AppStyles.regular20White,
               backgroundColor: AppColors.redColor,
               hasIcon: true,
-              iconWidget: Padding(
-                padding: EdgeInsetsDirectional.only(start: width * 0.04),
-                child: const Icon(
-                  Icons.logout,
-                  color: AppColors.whiteColor,
-                ),
+              childIconWidget: Row(
+                children: [
+                  Padding(
+                    padding: EdgeInsetsDirectional.only(start: width * 0.04),
+                    child: const Icon(
+                      Icons.logout,
+                      color: AppColors.whiteColor,
+                    ),
+                  ),
+                  SizedBox(
+                    width: width * 0.02,
+                  ),
+                  Text(
+                    AppLocalizations.of(context)!.logout,
+                    style: AppStyles.regular20White,
+                  )
+                ],
               ),
             ),
             SizedBox(

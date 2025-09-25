@@ -6,26 +6,17 @@ typedef OnValidator = String? Function(String?)?;
 
 class CustomTextFormField extends StatelessWidget {
   Color borderSideColor;
-
   String? hintText;
-
   String? labelText;
-
   TextStyle? hintStyle;
-
   TextStyle? labelStyle;
-
   Widget? prefixIcon;
-
   Widget? suffixIcon;
-
   OnValidator? validator;
-
   TextInputType? keyboardType;
   bool? obscureText;
-
   String? obscuringCharacter;
-
+  int? maxLines;
   TextEditingController controller;
 
   CustomTextFormField({
@@ -39,6 +30,7 @@ class CustomTextFormField extends StatelessWidget {
     this.suffixIcon,
     this.validator,
     this.keyboardType = TextInputType.text,
+    this.maxLines = 1,
     this.obscureText = false,
     this.obscuringCharacter,
     required this.controller,
@@ -48,6 +40,7 @@ class CustomTextFormField extends StatelessWidget {
   Widget build(BuildContext context) {
     return TextFormField(
       validator: validator,
+      maxLines: maxLines,
       keyboardType: keyboardType,
       obscureText: obscureText!,
       obscuringCharacter: obscuringCharacter ?? '.',

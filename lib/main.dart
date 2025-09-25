@@ -1,5 +1,6 @@
 import 'package:evently_mon_c16/auth/login/login_screen.dart';
 import 'package:evently_mon_c16/auth/register/register_screen.dart';
+import 'package:evently_mon_c16/home/add_event/add_event.dart';
 import 'package:evently_mon_c16/providers/app_language_provider.dart';
 import 'package:evently_mon_c16/providers/app_theme_provider.dart';
 import 'package:flutter/material.dart';
@@ -35,6 +36,7 @@ class MyApp extends StatelessWidget {
         AppRoutes.homeRouteName: (context) => HomeScreen(),
         AppRoutes.loginRouteName: (context) => LoginScreen(),
         AppRoutes.registerRouteName: (context) => RegisterScreen(),
+        AppRoutes.addEventRouteName: (context) => AddEvent(),
       },
       locale: Locale(languageProvider.appLanguage),
       localizationsDelegates: AppLocalizations.localizationsDelegates,

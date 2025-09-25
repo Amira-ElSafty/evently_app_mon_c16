@@ -108,6 +108,12 @@ class _HomeTabState extends State<HomeTab> {
                         tabs: eventsNameList
                             .map(
                               (eventName) => EventTabItem(
+                                  selectedBgColor: Theme.of(context).focusColor,
+                                  borderColor: Theme.of(context).focusColor,
+                                  selectedTextStyle: Theme.of(context)
+                                      .textTheme
+                                      .headlineMedium!,
+                                  unselectedTextStyle: AppStyles.medium16White,
                                   eventName: eventName,
                                   isSelected: selectedIndex ==
                                       eventsNameList.indexOf(eventName)),
