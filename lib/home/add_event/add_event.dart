@@ -77,7 +77,7 @@ class _AddEventState extends State<AddEvent> {
       appBar: AppBar(
         backgroundColor: AppColors.transparentColor,
         title: Text(
-          AppLocalizations.of(context)!.create_account,
+          AppLocalizations.of(context)!.create_event,
           style: AppStyles.medium20Primary,
         ),
         centerTitle: true,
