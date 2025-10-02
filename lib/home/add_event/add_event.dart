@@ -1,7 +1,9 @@
+import 'package:evently_mon_c16/firebase_utils.dart';
 import 'package:evently_mon_c16/home/add_event/widget/date_or_time_widget.dart';
 import 'package:evently_mon_c16/home/tabs/home/widget/event_tab_item.dart';
 import 'package:evently_mon_c16/home/widgets/custom_elevated_button.dart';
 import 'package:evently_mon_c16/home/widgets/custom_text_form_field.dart';
+import 'package:evently_mon_c16/model/event.dart';
 import 'package:evently_mon_c16/utils/app_assets.dart';
 import 'package:evently_mon_c16/utils/app_colors.dart';
 import 'package:evently_mon_c16/utils/app_styles.dart';
@@ -284,6 +286,21 @@ class _AddEventState extends State<AddEvent> {
   void addEvent() {
     if (formKey.currentState?.validate() == true) {
       //todo: add event in fireStore
+      Event event = Event(
+          title: titleController.text,
+          description: descriptionController.text,
+          eventImage: selectedEventImage,
+          eventName: selectedEventName,
+          eventDateTime: selectedDate!,
+          eventTime: formatTime);
+      FirebaseUtils.addEventToFireStore(event).timeout(
+        Duration(seconds: 1),
+        onTimeout: () {
+          //todo: alert dialog - toast - snack bar
+          print('Event added successfully.');
+          Navigator.pop(context);
+        },
+      );
     }
   }
 }
